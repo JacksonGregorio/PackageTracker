@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PackageTracker.Pages.ResultsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Resultados">
+
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="12">
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,*" IsVisible="{Binding Package}">
+                <Label Text="Código:" FontAttributes="Bold" />
+                <Label Grid.Column="1" Text="{Binding Package.TrackingId}" />
+
+                <Label Grid.Row="1" Text="Status:" FontAttributes="Bold" />
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding Package.Status}" />
+
+                <Label Grid.Row="2" Text="Postagem:" FontAttributes="Bold" />
+                <Label Grid.Row="2" Grid.Column="1" Text="{Binding Package.ShippedDate, StringFormat='{0:dd/MM/yyyy}'}" />
+
+                <Label Grid.Row="3" Text="Entrega Prev.:" FontAttributes="Bold" />
+                <Label Grid.Row="3" Grid.Column="1" Text="{Binding Package.EstimatedDelivery, StringFormat='{0:dd/MM/yyyy}'}" />
+
+                <Label Grid.Row="4" Text="Local Atual:" FontAttributes="Bold" />
+                <Label Grid.Row="4" Grid.Column="1" Text="{Binding Package.CurrentLocation}" />
+            </Grid>
+
+            <Label Text="Histórico de eventos" FontSize="18" FontAttributes="Bold" IsVisible="{Binding Package}" />
+            <CollectionView ItemsSource="{Binding Package.History}" IsVisible="{Binding Package}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame>
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Description}" FontAttributes="Bold" />
+                                <Label Text="{Binding Location}" />
+                                <Label Text="{Binding Timestamp, StringFormat='{0:dd/MM/yyyy HH:mm}'}" FontSize="12" Opacity="0.7" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Código não encontrado." TextColor="Red" IsVisible="{Binding NotFound}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

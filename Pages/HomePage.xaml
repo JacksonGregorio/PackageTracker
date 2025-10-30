@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PackageTracker.Pages.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Rastrear Pacote">
+
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="12">
+            <Label Text="Digite o código de rastreio" FontSize="22" FontAttributes="Bold" />
+            <Entry Placeholder="Ex.: BR123" Text="{Binding TrackingCode}" />
+            <Button Text="Rastrear"
+                    Command="{Binding SearchCommand}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+            <Frame>
+                <Label Text="Exemplos: BR123, BR456, BR789 • (outros códigos também funcionam com dados simulados)"
+                       FontSize="12" Opacity="0.7"/>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
